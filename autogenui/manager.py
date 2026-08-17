@@ -8,6 +8,8 @@ from autogen_core.base import CancellationToken
 from .provider import Provider
 from .datamodel import TeamConfig
 
+DEFAULT_TEAM_CONFIG_PATH = Path(__file__).with_name("default_team.json")
+
 
 class TeamManager:
     def __init__(self) -> None:
@@ -47,7 +49,7 @@ class TeamManager:
                 team_config = await self.load_team_config(team_config)
             elif team_config is None:
                 # Load default team config if none provided
-                team_config = await self.load_team_config("notebooks/default_team.json")
+                team_config = await self.load_team_config(DEFAULT_TEAM_CONFIG_PATH)
 
             # Use provider to create team from config
             team = self.provider.load_team(team_config)
@@ -91,7 +93,7 @@ class TeamManager:
                 team_config = await self.load_team_config(team_config)
             elif team_config is None:
                 # Load default team config if none provided
-                team_config = await self.load_team_config("notebooks/default_team.json")
+                team_config = await self.load_team_config(DEFAULT_TEAM_CONFIG_PATH)
 
             # Use provider to create team from config
             team = self.provider.load_team(team_config)
